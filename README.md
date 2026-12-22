@@ -41,7 +41,53 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+void validateDate(void) {
+    int dd, mm, yy;
+
+    printf("Enter date (DD/MM/YYYY): ");
+    if (scanf("%d/%d/%d", &dd, &mm, &yy) != 3) {
+        printf("Date is invalid.\n");
+        return;
+    }
+
+    if (yy < 1900 || yy > 9999) {
+        printf("Year is not valid\n");
+        return;
+    }
+
+    if (mm < 1 || mm > 12) {
+        printf("Month is not valid\n");
+        return;
+    }
+
+    int isLeap = (yy % 400 == 0) || (yy % 4 == 0 && yy % 100 != 0);
+    int maxDays;
+
+    if (mm == 1 || mm == 3 || mm == 5 || mm == 7 || mm == 8 || mm == 10 || mm == 12) {
+        maxDays = 31;
+    } else if (mm == 4 || mm == 6 || mm == 9 || mm == 11) {
+        maxDays = 30;
+    } else {
+        maxDays = isLeap ? 29 : 28;
+    }
+
+    if (dd >= 1 && dd <= maxDays) {
+        printf("Date is valid.\n");
+    } else {
+        printf("Date is invalid.\n");
+    }
+}
+
+int main(void) {
+    validateDate();
+    return 0;
+}
 # Output:
+<img width="340" height="45" alt="image" src="https://github.com/user-attachments/assets/6a8e4b5f-7f06-4988-9940-bf2e539eba63" />
+<img width="348" height="65" alt="image" src="https://github.com/user-attachments/assets/b49c9708-6964-45df-9d5f-5e594ad92258" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +135,41 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+int max(int num1, int num2) {
+    if (num1 > num2) {
+        return num1;
+    }
+    return num2;
+}
+
+int min(int num1, int num2) {
+    if (num1 > num2) {
+        return num2;
+    }
+    return num1;
+}
+
+int main(void) {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    if (scanf("%d %d", &num1, &num2) != 2) {
+        return 1;
+    }
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum: %d\n", maximum);
+    printf("Minimum: %d\n", minimum);
+
+    return 0;
+}
 # Output:
+<img width="255" height="103" alt="image" src="https://github.com/user-attachments/assets/3991df5e-ca2a-4ab1-a350-01b72dc59da8" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +217,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+float celtof(void);
+float ftocel(void);
+
+int main(void) {
+    float fahrenheit = celtof();
+    printf("Temperature in Fahrenheit: %.2f\n\n", fahrenheit);
+
+    float celsius = ftocel();
+    printf("Temperature in Celsius: %.2f\n", celsius);
+
+    return 0;
+}
+
+float celtof(void) {
+    float C, F;
+    printf("Enter the temperature in Celsius: ");
+    if (scanf("%f", &C) != 1) {
+        return 0.0f;
+    }
+    F = (C * 9.0f / 5.0f) + 32.0f;
+    return F;
+}
+
+float ftocel(void) {
+    float f, celsius;
+    printf("Enter the temperature in Fahrenheit: ");
+    if (scanf("%f", &f) != 1) {
+        return 0.0f;
+    }
+    celsius = (f - 32.0f) * 5.0f / 9.0f;
+    return celsius;
+}
 # Output:
+<img width="365" height="172" alt="image" src="https://github.com/user-attachments/assets/acec844f-bfb7-439d-83e3-5a33e83a6479" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +301,62 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C]) {
+    int i, k = 0, l = 0;
+
+    while (k < m && l < n) {
+        /* Top row from left to right */
+        for (i = l; i < n; i++) {
+            printf("%d ", a[k][i]);
+        }
+        k++;
+
+        /* Right column from top to bottom */
+        for (i = k; i < m; i++) {
+            printf("%d ", a[i][n - 1]);
+        }
+        n--;
+
+        /* Bottom row from right to left */
+        if (k < m) {
+            for (i = n - 1; i >= l; i--) {
+                printf("%d ", a[m - 1][i]);
+            }
+            m--;
+        }
+
+        /* Left column from bottom to top */
+        if (l < n) {
+            for (i = m - 1; i >= k; i--) {
+                printf("%d ", a[i][l]);
+            }
+            l++;
+        }
+    }
+    printf("\n");
+}
+
+int main(void) {
+    int a[R][C] = {
+        {1,  2,  3,  4},
+        {5,  6,  7,  8},
+        {9,  10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    printf("Spiral order:\n");
+    spiralPrint(R, C, a);
+
+    return 0;
+}
 # Output:
+<img width="366" height="97" alt="image" src="https://github.com/user-attachments/assets/68e740b2-034c-4a40-b64f-582a21051342" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +391,48 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = (int)strlen(str);
+    if (len == 0) {
+        return;
+    }
+
+    /* Capitalize first character */
+    str[0] = (char)toupper((unsigned char)str[0]);
+
+    /* Capitalize characters immediately before and after each space */
+    for (int i = 1; i <= len - 2; i++) {
+        if (str[i] == ' ') {
+            str[i - 1] = (char)toupper((unsigned char)str[i - 1]);
+            str[i + 1] = (char)toupper((unsigned char)str[i + 1]);
+        }
+    }
+
+    /* Capitalize last character */
+    str[len - 1] = (char)toupper((unsigned char)str[len - 1]);
+}
+
+int main(void) {
+    char str[100];
+
+    printf("Enter a string: ");
+    if (scanf(" %99[^\n]", str) != 1) {
+        return 1;
+    }
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
 # Output:
+<img width="371" height="142" alt="image" src="https://github.com/user-attachments/assets/2062ac86-264e-4bd4-9e4d-069071e7a6aa" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
